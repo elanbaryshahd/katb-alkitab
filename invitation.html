@@ -137,8 +137,8 @@ main{padding:22px 14px 40px}
 
   <div class="sep rv"><i></i><b></b><i></i></div>
 
-  <div class="rv"><div class="venue">منتجع الواتر واي</div><p class="en">Al Waterway Resort</p>
-  <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Waterway+Resort" target="_blank" rel="noopener">عرض الموقع على الخريطة · View on map</a></div>
+  <div class="rv"><div class="venue">سي هول</div><p class="en">Sea Hall</p><div class="venue" style="font-size:1.2rem;margin-top:12px">منتجع الواتر واي</div><p class="en">Water Way Resort</p>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sea+Hall+Water+Way+Resort" target="_blank" rel="noopener">عرض الموقع على الخريطة · View on map</a></div>
 
   <div class="sep rv"><i></i><b></b><i></i></div>
 
@@ -252,12 +252,13 @@ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isInter
 els.forEach(function(e){io.observe(e)})}
 
 
+
 var gbB=$('gbSend'),gbS=$('gbStat');
 gbB.onclick=function(){var n=$('gbName').value.trim(),m=$('gbMsg').value.trim(),a=document.querySelector('input[name=gbA]:checked').value,c=window.GUESTBOOK;
 if(!n){gbS.textContent='من فضلك اكتب اسمك';return}
-if(!c||!c.token||!c.base){gbS.textContent='الإرسال غير مفعّل بعد';return}
+if(!c||!c.endpoint){gbS.textContent='الإرسال غير مفعّل بعد';return}
 gbB.disabled=true;gbS.textContent='جارٍ الإرسال…';
-fetch('https://api.airtable.com/v0/'+c.base+'/'+encodeURIComponent(c.table||'Guestbook'),{method:'POST',headers:{'Authorization':'Bearer '+c.token,'Content-Type':'application/json'},body:JSON.stringify({typecast:true,records:[{fields:{Name:n,Attending:a,Message:m}}]})})
+fetch(c.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,attending:a,message:m})})
 .then(function(r){if(!r.ok)throw 0;gbS.textContent='وصلتنا رسالتك، شكرًا لك ♡';$('gbName').value='';$('gbMsg').value=''})
 .catch(function(){gbS.textContent='تعذّر الإرسال، حاول مرة أخرى';gbB.disabled=false})};
 /* countdown */
